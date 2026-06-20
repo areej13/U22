@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المحور 6-2: نشاط تطبيقي: كتابة أوامر نصية لدعم التعلم المتمايز</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #18356A;
+      --navy-dark: #102A57;
+      --teal: #118A99;
+      --teal-dark: #0D7582;
+      --ink: #16324F;
+      --muted: #607082;
+      --line: #D9E2EA;
+      --soft: #F4FBFC;
+      --soft-2: #EEF6F8;
+      --page: #F7F9FB;
+      --white: #FFFFFF;
+      --danger: #D94841;
+      --danger-soft: #FFF7F7;
+      --shadow: 0 18px 44px rgba(20, 47, 86, 0.10);
+      --shadow-soft: 0 8px 22px rgba(20, 47, 86, 0.07);
+      --radius-xl: 30px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Tajawal", Tahoma, Arial, sans-serif !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #F7F9FB;
+      color: var(--ink);
+      direction: rtl;
+    }
+
+    button {
+      border: 0;
+      font-family: inherit;
+    }
+
+    .activity {
+      position: relative;
+      width: min(1250px, calc(100% - 28px));
+      min-height: auto;
+      margin: 18px auto;
+      padding: 30px 42px 112px;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(17, 138, 153, 0.07), transparent 30%),
+        radial-gradient(circle at 92% 16%, rgba(24, 53, 106, 0.06), transparent 28%),
+        #FFFFFF;
+      border: 1px solid #E3E8EE;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .brand-top {
+      position: absolute;
+      top: 32px;
+      left: 56px;
+      z-index: 20;
+      display: flex;
+      direction: ltr;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand-bottom {
+      position: absolute;
+      right: 56px;
+      bottom: 34px;
+      z-index: 20;
+      display: flex;
+      direction: ltr;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 56px;
+      background: var(--line);
+      flex: 0 0 auto;
+    }
+
+    .brand-bottom .brand-divider {
+      height: 44px;
+    }
+
+    .logo {
+      display: block;
+      object-fit: contain;
+      width: auto;
+      max-width: 100%;
+      filter: contrast(1.03) saturate(1.03);
+    }
+
+    .logo-institute {
+      max-height: 82px;
+      max-width: 250px;
+    }
+
+    .logo-ministry {
+      max-height: 64px;
+      max-width: 230px;
+    }
+
+    .logo-madrasati {
+      max-height: 58px;
+      max-width: 150px;
+    }
+
+    .logo-microsoft {
+      max-height: 58px;
+      max-width: 170px;
+    }
+
+    .content {
+      position: relative;
+      z-index: 3;
+      max-width: 1080px;
+      margin: 104px auto 0;
+    }
+
+    .axis-title-ribbon {
+      position: relative;
+      width: min(790px, 100%);
+      min-height: 66px;
+      margin: 0 auto 10px;
+    }
+
+    .axis-ribbon-shadow {
+      position: absolute;
+      right: 12px;
+      top: 18px;
+      width: 260px;
+      height: 42px;
+      background: var(--navy);
+      clip-path: polygon(8% 0, 100% 0, 92% 100%, 0% 100%);
+      z-index: 1;
+    }
+
+    .axis-ribbon-main {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 28px;
+      background: var(--teal);
+      color: #FFFFFF;
+      clip-path: polygon(4% 0, 100% 0, 96% 100%, 0% 100%);
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.8;
+      text-align: center;
+      box-shadow: 0 12px 24px rgba(17, 138, 153, 0.16);
+    }
+
+    .objective {
+      max-width: 960px;
+      margin: 0 auto 10px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.95;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .en {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .stepbar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 960px;
+      margin: 0 auto 10px;
+    }
+
+    .step {
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--muted);
+      border-radius: 999px;
+      min-height: 38px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .step:hover:not(.locked) {
+      transform: translateY(-1px);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .step.active {
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: var(--white);
+      border-color: var(--teal);
+      box-shadow: 0 8px 20px rgba(17, 138, 153, 0.18);
+    }
+
+    .step.done {
+      background: var(--soft);
+      color: var(--teal);
+      border-color: rgba(17, 138, 153, 0.55);
+    }
+
+    .step.locked {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .panel {
+      display: none;
+      position: relative;
+      min-height: 430px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.94)),
+        radial-gradient(circle at 6% 12%, rgba(17, 138, 153, 0.10), transparent 34%);
+      box-shadow: var(--shadow-soft);
+      padding: 22px;
+      overflow: hidden;
+    }
+
+    .panel.active {
+      display: block;
+      animation: panelIn 0.28s ease both;
+    }
+
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, var(--navy), var(--teal));
+    }
+
+    .panel-title {
+      margin: 2px 0 8px;
+      text-align: center;
+      color: var(--navy-dark);
+      font-size: clamp(20px, 2.2vw, 26px);
+      line-height: 1.6;
+      font-weight: 800;
+    }
+
+    .panel-text {
+      max-width: 850px;
+      margin: 0 auto 10px;
+      text-align: center;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.95;
+      font-weight: 500;
+    }
+
+    .hint {
+      max-width: 860px;
+      margin: 10px auto 14px;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(244, 251, 252, 0.84);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      padding: 18px;
+      box-shadow: 0 8px 18px rgba(20, 47, 86, 0.05);
+      overflow: hidden;
+    }
+
+    .card::before,
+    .drop-zone::before,
+    .final-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--navy), var(--teal));
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      color: var(--navy-dark);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.7;
+    }
+
+    .flip-card {
+      position: relative;
+      min-height: 210px;
+      perspective: 1000px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 210px;
+      transition: transform 0.55s ease;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.active .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--white);
+      padding: 18px 16px;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(20, 47, 86, 0.06);
+    }
+
+    .flip-face::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, var(--navy), var(--teal));
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #F8FBFC, #F4FBFC);
+      border-color: rgba(17, 138, 153, 0.42);
+    }
+
+    .flip-illustration {
+      width: 64px;
+      height: 64px;
+      margin: 2px auto 10px;
+      display: block;
+    }
+
+    .flip-title {
+      margin: 0 0 8px;
+      color: var(--navy-dark);
+      font-size: 18px;
+      line-height: 1.55;
+      font-weight: 800;
+    }
+
+    .flip-text {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.85;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .flip-list {
+      margin: 0;
+      padding: 0 21px 0 0;
+      color: var(--ink);
+      font-size: 13.2px;
+      line-height: 1.9;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .intro-status {
+      max-width: 760px;
+      margin: 14px auto 0;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .intro-status.ready {
+      background: var(--soft);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .copilot-note {
+      margin: 14px auto 0;
+      max-width: 800px;
+      border: 1px solid var(--line);
+      border-right: 5px solid var(--teal);
+      background: var(--soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      color: var(--ink);
+      font-size: 14.5px;
+      line-height: 1.8;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .select-card {
+      position: relative;
+      border: 1px solid var(--line);
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 13px 12px;
+      min-height: 104px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(20, 47, 86, 0.04);
+    }
+
+    .select-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--teal);
+      box-shadow: 0 10px 24px rgba(20, 47, 86, 0.09);
+    }
+
+    .select-card.selected,
+    .select-card.correct {
+      border-color: var(--teal);
+      background: var(--soft);
+      box-shadow: 0 0 0 2px rgba(17, 138, 153, 0.12);
+    }
+
+    .select-card.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .select-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--soft-2);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+
+    .select-text {
+      margin: 0;
+      color: var(--ink);
+      font-size: 13.2px;
+      line-height: 1.75;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .logic-guide {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .logic-chip {
+      background: var(--soft-2);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 10px 9px;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .logic-chip strong {
+      display: block;
+      color: var(--teal);
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .weak-box,
+    .result-box {
+      position: relative;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-right: 5px solid var(--teal);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      margin-top: 16px;
+      text-align: right;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.9;
+      font-weight: 800;
+    }
+
+    .weak-box {
+      border-right-color: #9CA3AF;
+      background: #FAFAFA;
+      text-align: center;
+    }
+
+    .dnd-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-top: 14px;
+      align-items: stretch;
+      direction: rtl;
+    }
+
+    .dnd-side {
+      min-height: 300px;
+    }
+
+    .pool,
+    .order-zone,
+    .drop-zone {
+      min-height: 235px;
+      border: 1px dashed #BFD0DD;
+      background: #FBFEFE;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: right;
+    }
+
+    .order-zone {
+      background: var(--soft);
+      border: 2px dashed #BFD0DD;
+    }
+
+    .order-zone .drag-card {
+      background: var(--white);
+      border-color: rgba(17, 138, 153, 0.55);
+    }
+
+    .zone-title {
+      background: var(--soft-2);
+      color: var(--navy-dark);
+      border-radius: 18px;
+      padding: 9px 12px;
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    .drag-card {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      color: var(--ink);
+      font-size: 13.2px;
+      line-height: 1.75;
+      font-weight: 800;
+      text-align: right;
+      cursor: grab;
+      margin-bottom: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .drag-card::before {
+      content: "☰";
+      color: var(--teal);
+      margin-left: 8px;
+      font-size: 15px;
+      flex: 0 0 auto;
+    }
+
+    .drag-card:hover,
+    .drag-card.selected {
+      border-color: var(--teal);
+      background: var(--soft);
+      box-shadow: 0 0 0 2px rgba(17, 138, 153, 0.10);
+    }
+
+    .drag-card.placed-good {
+      border-color: var(--teal);
+      background: var(--soft);
+    }
+
+    .drop-zone {
+      position: relative;
+      min-height: 150px;
+    }
+
+    .drop-zone.good {
+      border-color: var(--teal);
+      background: var(--soft);
+    }
+
+    .drop-zone.bad {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .zones-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .feedback {
+      display: none;
+      max-width: 900px;
+      margin: 14px auto 0;
+      border: 1px solid var(--line);
+      border-right: 5px solid var(--teal);
+      background: var(--soft);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      color: var(--ink);
+      font-size: 13.8px;
+      line-height: 1.85;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.error {
+      border-right-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: var(--white);
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      min-width: 128px;
+      box-shadow: 0 10px 22px rgba(17, 138, 153, 0.18);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 26px rgba(17, 138, 153, 0.23);
+    }
+
+    .btn.secondary {
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .btn.disabled,
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .final-card {
+      position: relative;
+      min-height: 108px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      padding: 16px;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(20, 47, 86, 0.06);
+    }
+
+    .final-card h4 {
+      margin: 0 0 8px;
+      color: var(--teal);
+      font-size: 17px;
+      line-height: 1.7;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .final-card p {
+      margin: 0;
+      color: var(--ink);
+      font-size: 13.5px;
+      line-height: 1.85;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      background: rgba(15, 23, 42, 0.38);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      background: var(--white);
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      box-shadow: 0 22px 60px rgba(15, 23, 42, 0.22);
+      padding: 26px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: modalIn 0.22s ease both;
+    }
+
+    @keyframes modalIn {
+      from { transform: translateY(12px) scale(0.98); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .modal-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, var(--navy), var(--teal));
+    }
+
+    .modal-card.error::before {
+      background: linear-gradient(90deg, #7F1D1D, var(--danger));
+    }
+
+    .modal-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--soft);
+      color: var(--teal);
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    .modal-card.error .modal-icon {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .modal-title {
+      margin: 0 0 8px;
+      color: var(--navy-dark);
+      font-size: 21px;
+      line-height: 1.6;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .modal-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.9;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .modal-actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 1100px) {
+      .activity {
+        padding: 26px 24px 126px;
+      }
+
+      .brand-top {
+        position: relative;
+        top: auto;
+        left: auto;
+        justify-content: center;
+        margin-bottom: 26px;
+        flex-wrap: wrap;
+      }
+
+      .content {
+        margin-top: 0;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-3,
+      .zones-3,
+      .logic-guide {
+        grid-template-columns: 1fr;
+      }
+
+      .dnd-two {
+        grid-template-columns: 1fr;
+      }
+
+      .dnd-side {
+        min-height: auto;
+      }
+
+      .flip-card,
+      .flip-inner {
+        min-height: 230px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .activity {
+        width: min(100% - 16px, 1250px);
+        margin: 8px auto;
+        padding: 20px 16px 122px;
+        border-radius: 20px;
+      }
+
+      .brand-top {
+        gap: 10px;
+      }
+
+      .brand-divider {
+        display: none;
+      }
+
+      .logo-institute,
+      .logo-ministry {
+        max-height: 52px;
+        max-width: 150px;
+      }
+
+      .brand-bottom {
+        right: 18px;
+        bottom: 24px;
+        gap: 10px;
+      }
+
+      .logo-madrasati,
+      .logo-microsoft {
+        max-height: 42px;
+        max-width: 120px;
+      }
+
+      .axis-title-ribbon {
+        width: 100%;
+        min-height: 68px;
+        margin: 0 auto 10px;
+      }
+
+      .axis-ribbon-shadow {
+        width: 150px;
+        height: 38px;
+        top: 18px;
+        right: 8px;
+      }
+
+      .axis-ribbon-main {
+        min-height: 54px;
+        padding: 10px 18px;
+        font-size: 16px;
+        line-height: 1.8;
+      }
+
+      .stepbar {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .panel {
+        padding: 18px;
+      }
+
+      .grid-4,
+      .grid-3,
+      .zones-3,
+      .logic-guide {
+        grid-template-columns: 1fr;
+      }
+
+      .select-card {
+        min-height: 92px;
+      }
+
+      .pool,
+      .order-zone,
+      .drop-zone {
+        min-height: 180px;
+      }
+
+      .drag-card {
+        align-items: flex-start;
+      }
+
+      .hint,
+      .intro-status {
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="activity">
+    <div class="brand-top" aria-label="شعارات الجهات">
+      <img class="logo logo-institute" src="https://lms.futurex.sa/asset-v1:NIEPD+T122+2026+type@asset+block@المعهد_الوطني.png" alt="شعار المعهد الوطني" />
+      <div class="brand-divider"></div>
+      <img class="logo logo-ministry" src="https://lms.futurex.sa/asset-v1:NIEPD+T122+2026+type@asset+block@شعار_وزارة_التعليم_الجديد_بدقة_عالية__SVG_-_PNG__1_.png" alt="شعار وزارة التعليم" />
+    </div>
+
+    <div class="content">
+      <div class="axis-title-ribbon">
+        <div class="axis-ribbon-shadow"></div>
+        <div class="axis-ribbon-main">
+          المحور 6-2: نشاط تطبيقي: كتابة أوامر نصية لدعم التعلم المتمايز
+        </div>
+      </div>
+
+      <p class="objective">
+        هدف التعلم: أن يكتب المتدرب أوامر نصية موجهة لدعم التعلم المتمايز، تراعي اختلاف مستويات الطلبة واحتياجاتهم، وتنتج أنشطة أو بدائل تعليمية قابلة للمراجعة والتكييف.
+      </p>
+
+      <div class="stepbar" aria-label="مسار النشاط">
+        <button class="step active" type="button" onclick="pdGo(1)">1</button>
+        <button class="step locked" type="button" onclick="pdGo(2)">2</button>
+        <button class="step locked" type="button" onclick="pdGo(3)">3</button>
+        <button class="step locked" type="button" onclick="pdGo(4)">4</button>
+        <button class="step locked" type="button" onclick="pdGo(5)">5</button>
+        <button class="step locked" type="button" onclick="pdGo(6)">6</button>
+        <button class="step locked" type="button" onclick="pdGo(7)">7</button>
+      </div>
+
+      <section class="panel active" data-slide="1">
+        <h2 class="panel-title">استكشف فكرة الدعم المتمايز</h2>
+
+        <p class="panel-text">
+          في هذا النشاط ستتدرّب على بناء أمر نصي يراعي اختلاف مستويات الطلبة دون الاعتماد على صيغة واحدة لجميع المواقف.
+        </p>
+
+        <div class="hint">
+          اضغط على كل بطاقة لقلبها وقراءة الفكرة العامة لكل مستوى، ثم ابدأ النشاط.
+        </div>
+
+        <div class="grid-3">
+          <button class="flip-card" type="button" data-intro="support" onclick="pdIntroSelect(this)">
+            <div class="flip-inner">
+              <div class="flip-face">
+                <svg class="flip-illustration" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="42" fill="#EEF6F8"/>
+                  <path d="M30 64c9-18 31-18 40 0" fill="none" stroke="#118A99" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="38" cy="40" r="7" fill="#18356A"/>
+                  <circle cx="62" cy="40" r="7" fill="#18356A"/>
+                  <path d="M28 76h44" stroke="#118A99" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+                <h3 class="flip-title">مستوى يحتاج إلى دعم</h3>
+                <p class="flip-text">يركز على خفض العبء المعرفي وبناء الفهم خطوة خطوة.</p>
+                <p class="flip-text">اضغط لعرض التفاصيل</p>
+              </div>
+              <div class="flip-face flip-back">
+                <h3 class="flip-title">كيف أفكر عند الكتابة؟</h3>
+                <ul class="flip-list">
+                  <li>ما الصعوبة التي قد تواجه الطالب؟</li>
+                  <li>ما التمثيل أو المثال الذي يجعل الفكرة أسهل؟</li>
+                  <li>ما الدليل القصير الذي يؤكد حدوث الفهم؟</li>
+                </ul>
+              </div>
+            </div>
+          </button>
+
+          <button class="flip-card" type="button" data-intro="basic" onclick="pdIntroSelect(this)">
+            <div class="flip-inner">
+              <div class="flip-face">
+                <svg class="flip-illustration" viewBox="0 0 100 100" aria-hidden="true">
+                  <rect x="20" y="22" width="60" height="56" rx="14" fill="#EEF6F8"/>
+                  <path d="M34 38h32M34 52h32M34 66h20" stroke="#118A99" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="27" cy="38" r="4" fill="#18356A"/>
+                  <circle cx="27" cy="52" r="4" fill="#18356A"/>
+                  <circle cx="27" cy="66" r="4" fill="#18356A"/>
+                </svg>
+                <h3 class="flip-title">مستوى يحتاج إلى تنظيم</h3>
+                <p class="flip-text">يركز على ترتيب المهارة وتدرّج الممارسة للوصول إلى أداء مستقل.</p>
+                <p class="flip-text">اضغط لعرض التفاصيل</p>
+              </div>
+              <div class="flip-face flip-back">
+                <h3 class="flip-title">كيف أفكر عند الكتابة؟</h3>
+                <ul class="flip-list">
+                  <li>ما الخطوات التي يجب أن تظهر بوضوح؟</li>
+                  <li>كيف ينتقل الطالب من مثال إلى تطبيق؟</li>
+                  <li>ما السؤال الذي يكشف درجة الإتقان؟</li>
+                </ul>
+              </div>
+            </div>
+          </button>
+
+          <button class="flip-card" type="button" data-intro="enrich" onclick="pdIntroSelect(this)">
+            <div class="flip-inner">
+              <div class="flip-face">
+                <svg class="flip-illustration" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="40" fill="#EEF6F8"/>
+                  <path d="M50 24l8 17 18 2-13 13 3 18-16-9-16 9 3-18-13-13 18-2 8-17z" fill="#118A99"/>
+                  <circle cx="50" cy="50" r="10" fill="#18356A" opacity=".86"/>
+                </svg>
+                <h3 class="flip-title">مستوى يحتاج إلى توسّع</h3>
+                <p class="flip-text">يركز على نقل التعلم إلى موقف جديد وتفسير طريقة التفكير.</p>
+                <p class="flip-text">اضغط لعرض التفاصيل</p>
+              </div>
+              <div class="flip-face flip-back">
+                <h3 class="flip-title">كيف أفكر عند الكتابة؟</h3>
+                <ul class="flip-list">
+                  <li>ما الموقف الذي يجعل الطالب يستخدم المفهوم بعمق؟</li>
+                  <li>كيف أطلب تفسيرًا أو تبريرًا؟</li>
+                  <li>ما التحدي المناسب دون تعقيد زائد؟</li>
+                </ul>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div id="pdIntroStatus" class="intro-status">تم الاطلاع على 0 من 3 بطاقات.</div>
+
+        <div class="copilot-note">
+          جودة الأمر النصي تبدأ من فهم احتياج الطالب قبل اختيار صيغة المخرج.
+        </div>
+
+        <div class="actions">
+          <button id="pdStartBtn" class="btn disabled" type="button" onclick="pdStartActivity()" disabled>
+            ابدأ النشاط
+          </button>
+        </div>
+      </section>
+
+      <section class="panel" data-slide="2">
+        <h2 class="panel-title">ما الذي يجعل الأمر النصي واضحًا؟</h2>
+
+        <p class="panel-text">
+          اقرأ البطاقات، ثم اختر العناصر التي تُحسّن فهم المهمة التعليمية لدى مساعد مايكروسوفت للذكاء الاصطناعي.
+        </p>
+
+        <div class="grid-4">
+          <button class="select-card" type="button" data-correct="true" onclick="pdToggleSelect(this)">
+            <span class="select-num">1</span>
+            <p class="select-text">الدور التعليمي المطلوب من الأداة.</p>
+          </button>
+          <button class="select-card" type="button" data-correct="true" onclick="pdToggleSelect(this)">
+            <span class="select-num">2</span>
+            <p class="select-text">مستوى الطلبة أو نوع الاحتياج.</p>
+          </button>
+          <button class="select-card" type="button" data-correct="true" onclick="pdToggleSelect(this)">
+            <span class="select-num">3</span>
+            <p class="select-text">نوع الاستخدام داخل الدرس.</p>
+          </button>
+          <button class="select-card" type="button" data-correct="true" onclick="pdToggleSelect(this)">
+            <span class="select-num">4</span>
+            <p class="select-text">الموضوع أو المهارة المستهدفة.</p>
+          </button>
+          <button class="select-card" type="button" data-correct="true" onclick="pdToggleSelect(this)">
+            <span class="select-num">5</span>
+            <p class="select-text">شكل المخرج المطلوب من الأداة.</p>
+          </button>
+          <button class="select-card" type="button" data-correct="true" onclick="pdToggleSelect(this)">
+            <span class="select-num">6</span>
+            <p class="select-text">معايير مراجعة جودة المخرج.</p>
+          </button>
+          <button class="select-card" type="button" data-correct="false" onclick="pdToggleSelect(this)">
+            <span class="select-num">7</span>
+            <p class="select-text">لون واجهة الأداة.</p>
+          </button>
+          <button class="select-card" type="button" data-correct="false" onclick="pdToggleSelect(this)">
+            <span class="select-num">8</span>
+            <p class="select-text">تحديد عدد الكلمات فقط دون تفاصيل.</p>
+          </button>
+        </div>
+
+        <div id="pdFeedback2" class="feedback"></div>
+
+        <div class="actions">
+          <button class="btn secondary" type="button" onclick="pdPrev()">السابق</button>
+          <button class="btn" type="button" onclick="pdCheckElements()">تحقق من الاختيار</button>
+        </div>
+      </section>
+
+      <section class="panel" data-slide="3">
+        <h2 class="panel-title">بناء أمر نصي لموقف يحتاج إلى دعم</h2>
+
+        <p class="panel-text">
+          رتّب الأجزاء بحيث يبدأ الأمر بالسياق العام، ثم يحدد الاحتياج، ثم يصف المخرج المطلوب.
+        </p>
+
+        <div class="logic-guide">
+          <div class="logic-chip"><strong>السياق</strong>من سيؤدي الدور؟</div>
+          <div class="logic-chip"><strong>الاحتياج</strong>ما حالة الطلبة؟</div>
+          <div class="logic-chip"><strong>المعالجة</strong>كيف سيُقدّم المفهوم؟</div>
+          <div class="logic-chip"><strong>المخرج</strong>ماذا يجب أن تنتج الأداة؟</div>
+        </div>
+
+        <div class="hint">
+          لا تعتمد على الحفظ؛ اقرأ معنى كل جزء، ثم انقله إلى صندوق البناء من العام إلى الأكثر تحديدًا.
+        </div>
+
+        <div class="dnd-two">
+          <div class="card dnd-side">
+            <div class="card-title">أجزاء الأمر النصي</div>
+            <div class="pool" id="supportPool">
+              <div class="drag-card" draggable="true" data-mode="order" data-key="s1">تصرف كمعلم رياضيات للمرحلة الابتدائية.</div>
+              <div class="drag-card" draggable="true" data-mode="order" data-key="s2">اشرح مفهوم الضرب لطلبة يحتاجون إلى دعم في فهم معنى الضرب.</div>
+              <div class="drag-card" draggable="true" data-mode="order" data-key="s3">استخدم تمثيل المجموعات المتساوية.</div>
+              <div class="drag-card" draggable="true" data-mode="order" data-key="s4">قدم مثالًا بصريًا بسيطًا مثل 3 × 4.</div>
+              <div class="drag-card" draggable="true" data-mode="order" data-key="s5">أضف تدريبين قصيرين بأعداد بسيطة.</div>
+              <div class="drag-card" draggable="true" data-mode="order" data-key="s6">اختم بسؤال قصير للتحقق من الفهم.</div>
+              <div class="drag-card" draggable="true" data-mode="order" data-key="s7">اجعل اللغة مباشرة ومناسبة للطلبة.</div>
+            </div>
+          </div>
+
+          <div class="card dnd-side">
+            <div class="card-title">صندوق البناء</div>
+            <div class="order-zone" id="supportOrder" data-zone-type="order">
+              <div class="zone-title">ضع أجزاء الأمر هنا وفق تسلسل منطقي.</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="pdSupportResult" class="result-box" style="display:none;">
+          تصرف كمعلم رياضيات للمرحلة الابتدائية. اشرح مفهوم الضرب لطلبة يحتاجون إلى دعم في فهم معنى الضرب. استخدم تمثيل المجموعات المتساوية، وقدم مثالًا بصريًا بسيطًا مثل 3 × 4. أضف تدريبين قصيرين بأعداد بسيطة، ثم اختم بسؤال قصير للتحقق من الفهم. اجعل اللغة مباشرة ومناسبة للطلبة.
+        </div>
+
+        <div id="pdFeedback3" class="feedback"></div>
+
+        <div class="actions">
+          <button class="btn secondary" type="button" onclick="pdPrev()">السابق</button>
+          <button class="btn secondary" type="button" onclick="pdResetOrder('supportPool','supportOrder')">إعادة ترتيب</button>
+          <button class="btn" type="button" onclick="pdCheckOrder('support')">تحقق من البناء</button>
+        </div>
+      </section>
+
+      <section class="panel" data-slide="4">
+        <h2 class="panel-title">تمييز مستوى الدعم من صياغة الأمر</h2>
+
+        <p class="panel-text">
+          اقرأ كل أمر نصي، ثم اسحبه إلى مستوى الدعم الذي يناسبه.
+        </p>
+
+        <div class="hint">
+          ركّز على طبيعة المهمة المطلوبة في كل أمر، ولا تعتمد على كلمة واحدة فقط.
+        </div>
+
+        <div class="card">
+          <div class="card-title">الأوامر النصية</div>
+          <div class="pool" id="classifyPool">
+            <div class="drag-card" draggable="true" data-mode="classify" data-answer="support">تصرف كمعلم رياضيات. اشرح مفهوم الضرب باستخدام مجموعات متساوية، ومثال بصري، وتدريب قصير.</div>
+            <div class="drag-card" draggable="true" data-mode="classify" data-answer="basic">تصرف كمعلم رياضيات. صمم نشاطًا أساسيًا حول ضرب الأعداد يتضمن خطوات واضحة، مثالًا محلولًا، وثلاث مسائل متدرجة.</div>
+            <div class="drag-card" draggable="true" data-mode="classify" data-answer="enrich">تصرف كمعلم رياضيات. صمم نشاطًا إثرائيًا يتضمن مسألة حياتية، واطلب من الطالب تفسير طريقة الحل.</div>
+          </div>
+        </div>
+
+        <div class="zones-3" data-activity="classify">
+          <div class="drop-zone" data-zone="support"><div class="zone-title">مستوى يحتاج إلى دعم</div></div>
+          <div class="drop-zone" data-zone="basic"><div class="zone-title">مستوى يحتاج إلى تنظيم</div></div>
+          <div class="drop-zone" data-zone="enrich"><div class="zone-title">مستوى يحتاج إلى توسّع</div></div>
+        </div>
+
+        <div id="pdFeedback4" class="feedback"></div>
+
+        <div class="actions">
+          <button class="btn secondary" type="button" onclick="pdPrev()">السابق</button>
+          <button class="btn secondary" type="button" onclick="pdResetClassify()">إعادة المحاولة</button>
+          <button class="btn" type="button" onclick="pdCheckClassify()">تحقق من التصنيف</button>
+        </div>
+      </section>
+
+      <section class="panel" data-slide="5">
+        <h2 class="panel-title">اختيار نوع الدعم المناسب</h2>
+
+        <p class="panel-text">
+          اربط كل بطاقة دعم بالمستوى التعليمي الأنسب لها.
+        </p>
+
+        <div class="hint">
+          فكّر في الهدف من الدعم: هل هو بناء الفهم، تنظيم الممارسة، أم توسيع التفكير؟
+        </div>
+
+        <div class="card">
+          <div class="card-title">بطاقات الدعم</div>
+          <div class="pool" id="matchPool">
+            <div class="drag-card" draggable="true" data-mode="match" data-answer="support">شرح المفهوم بخطوات قصيرة مع مثال محلول وتدريب قصير.</div>
+            <div class="drag-card" draggable="true" data-mode="match" data-answer="basic">تنظيم المهارة في خطوات واضحة مع تدريب متدرج وسؤال تحقق.</div>
+            <div class="drag-card" draggable="true" data-mode="match" data-answer="enrich">توظيف المفهوم في موقف تطبيقي يتطلب تفسيرًا أو تبريرًا.</div>
+          </div>
+        </div>
+
+        <div class="zones-3" data-activity="match">
+          <div class="drop-zone" data-zone="support"><div class="zone-title">مستوى يحتاج إلى دعم</div></div>
+          <div class="drop-zone" data-zone="basic"><div class="zone-title">مستوى يحتاج إلى تنظيم</div></div>
+          <div class="drop-zone" data-zone="enrich"><div class="zone-title">مستوى يحتاج إلى توسّع</div></div>
+        </div>
+
+        <div id="pdFeedback5" class="feedback"></div>
+
+        <div class="actions">
+          <button class="btn secondary" type="button" onclick="pdPrev()">السابق</button>
+          <button class="btn secondary" type="button" onclick="pdResetMatch()">إعادة المحاولة</button>
+          <button class="btn" type="button" onclick="pdCheckMatch()">تحقق من الربط</button>
+        </div>
+      </section>
+
+      <section class="panel" data-slide="6">
+        <h2 class="panel-title">تحسين أمر نصي عام</h2>
+
+        <p class="panel-text">
+          أمامك أمر نصي مختصر لا يوضح الاحتياج أو المخرج. رتّب بطاقات التحسين ليصبح الأمر أكثر قابلية للاستخدام.
+        </p>
+
+        <div class="weak-box">
+          صمم نشاطًا عن الضرب للطلبة.
+        </div>
+
+        <div class="logic-guide">
+          <div class="logic-chip"><strong>السياق</strong>من سيؤدي الدور؟</div>
+          <div class="logic-chip"><strong>المهمة</strong>ما المطلوب تصميمه؟</div>
+          <div class="logic-chip"><strong>الاحتياج</strong>لمن يوجَّه النشاط؟</div>
+          <div class="logic-chip"><strong>المخرجات</strong>ما العناصر التي يجب أن تظهر؟</div>
+        </div>
+
+        <div class="hint">
+          اقرأ البطاقات ثم رتبها من العبارة العامة إلى تفاصيل المنتج التعليمي.
+        </div>
+
+        <div class="dnd-two">
+          <div class="card dnd-side">
+            <div class="card-title">بطاقات التحسين</div>
+            <div class="pool" id="improvePool">
+              <div class="drag-card" draggable="true" data-mode="order" data-key="i1">تصرف كمعلم رياضيات للمرحلة الابتدائية.</div>
+              <div class="drag-card" draggable="true" data-mode="order" data-key="i2">صمم نشاطًا أساسيًا حول ضرب الأعداد.</div>
+              <div class="drag-card" draggable="true" data-mode="order" data-key="i3">للطلبة الذين يحتاجون إلى تنظيم خطوات حل مسائل الضرب.</div>
+              <div class="drag-card" draggable="true" data-mode="order" data-key="i4">اجعل النشاط يتضمن هدفًا تعليميًا واضحًا.</div>
+              <div class="drag-card" draggable="true" data-mode="order" data-key="i5">أضف مثالًا محلولًا يوضح طريقة التفكير.</div>
+              <div class="drag-card" draggable="true" data-mode="order" data-key="i6">أضف ثلاث مسائل متدرجة من السهل إلى المتوسط.</div>
+              <div class="drag-card" draggable="true" data-mode="order" data-key="i7">اختم بسؤال قصير للتحقق من الفهم.</div>
+            </div>
+          </div>
+
+          <div class="card dnd-side">
+            <div class="card-title">صندوق الأمر المحسّن</div>
+            <div class="order-zone" id="improveOrder" data-zone-type="order">
+              <div class="zone-title">ضع بطاقات التحسين هنا وفق تسلسل منطقي.</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="pdImproveResult" class="result-box" style="display:none;">
+          تصرف كمعلم رياضيات للمرحلة الابتدائية. صمم نشاطًا أساسيًا حول ضرب الأعداد للطلبة الذين يحتاجون إلى تنظيم خطوات حل مسائل الضرب. اجعل النشاط يتضمن هدفًا تعليميًا واضحًا، ومثالًا محلولًا يوضح طريقة التفكير، وثلاث مسائل متدرجة من السهل إلى المتوسط، وسؤالًا قصيرًا للتحقق من الفهم.
+        </div>
+
+        <div id="pdFeedback6" class="feedback"></div>
+
+        <div class="actions">
+          <button class="btn secondary" type="button" onclick="pdPrev()">السابق</button>
+          <button class="btn secondary" type="button" onclick="pdResetOrder('improvePool','improveOrder')">إعادة ترتيب</button>
+          <button class="btn" type="button" onclick="pdCheckOrder('improve')">تحقق من التحسين</button>
+        </div>
+      </section>
+
+      <section class="panel" data-slide="7">
+        <h2 class="panel-title">ماذا أنجزت؟</h2>
+
+        <p class="panel-text">
+          أنجزت نشاطًا تطبيقيًا يساعدك على بناء أوامر نصية تراعي اختلاف مستويات الطلبة قبل استخدامها في مساعد مايكروسوفت للذكاء الاصطناعي
+          <span class="en">Microsoft Copilot Chat</span>.
+        </p>
+
+        <div class="grid-3">
+          <div class="final-card">
+            <h4>حللت الاحتياج</h4>
+            <p>ميّزت بين دعم الفهم، وتنظيم الممارسة، وتوسيع التفكير.</p>
+          </div>
+          <div class="final-card">
+            <h4>بنيت الأمر</h4>
+            <p>رتّبت مكونات الأمر النصي من السياق إلى المخرج.</p>
+          </div>
+          <div class="final-card">
+            <h4>حسّنت الصياغة</h4>
+            <p>حوّلت أمرًا عامًا إلى أمر أوضح وأكثر قابلية للمراجعة.</p>
+          </div>
+        </div>
+
+        <div id="pdFinishMsg" class="feedback">
+          تم إنهاء النشاط. يمكنك الآن الانتقال إلى المحور التالي من خلال أزرار المنصة.
+        </div>
+
+        <div class="actions">
+          <button class="btn secondary" type="button" onclick="pdPrev()">السابق</button>
+          <button class="btn" type="button" onclick="pdFinish()">إنهاء النشاط</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="brand-bottom" aria-label="شعارات المنصات">
+      <img class="logo logo-madrasati" src="https://lms.futurex.sa/asset-v1:NIEPD+T122+2026+type@asset+block@شعار__مدرستي.png" alt="شعار منصة مدرستي" />
+      <div class="brand-divider"></div>
+      <img class="logo logo-microsoft" src="https://lms.futurex.sa/asset-v1:NIEPD+T122+2026+type@asset+block@شعار_مايكرسوفت_2.png" alt="شعار مايكروسوفت" />
+    </div>
+  </main>
+
+  <div class="modal" id="pdModal" role="dialog" aria-modal="true" aria-labelledby="pdModalTitle">
+    <div class="modal-card" id="pdModalCard">
+      <div class="modal-icon" id="pdModalIcon">✓</div>
+      <h3 class="modal-title" id="pdModalTitle">رسالة</h3>
+      <p class="modal-text" id="pdModalText">نص الرسالة</p>
+      <div class="modal-actions">
+        <button class="btn" type="button" onclick="pdCloseModal()">حسنًا</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var pdCurrentSlide = 1;
+    var pdMaxUnlocked = 1;
+    var pdTotalSlides = 7;
+    var pdDragged = null;
+    var pdSelectedDrag = null;
+    var pdModalNextSlide = 0;
+
+    var pdExpected = {
+      support: ["s1", "s2", "s3", "s4", "s5", "s6", "s7"],
+      improve: ["i1", "i2", "i3", "i4", "i5", "i6", "i7"]
+    };
+
+    function pdOpenModal(title, text, type, nextSlide) {
+      var modal = document.getElementById('pdModal');
+      var card = document.getElementById('pdModalCard');
+      var icon = document.getElementById('pdModalIcon');
+      var titleBox = document.getElementById('pdModalTitle');
+      var textBox = document.getElementById('pdModalText');
+
+      pdModalNextSlide = nextSlide || 0;
+      card.classList.remove('error');
+
+      if (type === 'error') {
+        card.classList.add('error');
+        icon.textContent = '!';
+      } else {
+        icon.textContent = '✓';
+      }
+
+      titleBox.textContent = title;
+      textBox.textContent = text;
+      modal.classList.add('show');
+    }
+
+    function pdCloseModal() {
+      var modal = document.getElementById('pdModal');
+      modal.classList.remove('show');
+
+      if (pdModalNextSlide > 0) {
+        var target = pdModalNextSlide;
+        pdModalNextSlide = 0;
+        pdGo(target);
+      }
+    }
+
+    function pdGo(num) {
+      if (num > pdMaxUnlocked) {
+        pdOpenModal(
+          'أكمل الخطوة الحالية أولًا',
+          'هذه الخطوة لم تُفتح بعد. أكمل النشاط المطلوب في الشريحة الحالية، ثم تابع إلى الخطوة التالية.',
+          'error',
+          0
+        );
+        return;
+      }
+
+      pdCurrentSlide = num;
+
+      var panels = document.querySelectorAll('.panel');
+      var steps = document.querySelectorAll('.step');
+
+      for (var i = 0; i < panels.length; i++) {
+        panels[i].classList.remove('active');
+      }
+
+      for (var j = 0; j < steps.length; j++) {
+        steps[j].classList.remove('active');
+        steps[j].classList.remove('done');
+        steps[j].classList.remove('locked');
+
+        if (j + 1 < num) {
+          steps[j].classList.add('done');
+        }
+
+        if (j + 1 > pdMaxUnlocked) {
+          steps[j].classList.add('locked');
+        }
+      }
+
+      var activePanel = document.querySelector('.panel[data-slide="' + num + '"]');
+      if (activePanel) {
+        activePanel.classList.add('active');
+      }
+
+      if (steps[num - 1]) {
+        steps[num - 1].classList.add('active');
+      }
+    }
+
+    function pdPrev() {
+      if (pdCurrentSlide > 1) {
+        pdGo(pdCurrentSlide - 1);
+      }
+    }
+
+    function pdIntroSelect(card) {
+      card.classList.add('active');
+
+      var selectedCards = document.querySelectorAll('.flip-card.active');
+      var status = document.getElementById('pdIntroStatus');
+      var startBtn = document.getElementById('pdStartBtn');
+
+      if (status) {
+        status.textContent = "تم الاطلاع على " + selectedCards.length + " من 3 بطاقات.";
+      }
+
+      if (selectedCards.length === 3) {
+        if (status) {
+          status.textContent = "أصبحت جاهزًا لبدء النشاط.";
+          status.classList.add('ready');
+        }
+
+        if (startBtn) {
+          startBtn.disabled = false;
+          startBtn.classList.remove('disabled');
+        }
+      }
+    }
+
+    function pdStartActivity() {
+      var selectedCards = document.querySelectorAll('.flip-card.active');
+
+      if (selectedCards.length < 3) {
+        pdOpenModal(
+          'استكشف البطاقات أولًا',
+          'اضغط على البطاقات الثلاث قبل بدء النشاط حتى تتضح لك فكرة الدعم المتمايز.',
+          'error',
+          0
+        );
+        return;
+      }
+
+      pdMaxUnlocked = Math.max(pdMaxUnlocked, 2);
+
+      pdOpenModal(
+        'جاهز للبدء',
+        'أحسنت. انتقل الآن إلى تحليل مكونات الأمر النصي الجيد.',
+        'success',
+        2
+      );
+    }
+
+    function pdShowFeedback(id, text, isError) {
+      var box = document.getElementById(id);
+      if (!box) return;
+
+      box.textContent = text;
+      box.classList.add('show');
+
+      if (isError) {
+        box.classList.add('error');
+      } else {
+        box.classList.remove('error');
+      }
+    }
+
+    function pdToggleSelect(card) {
+      card.classList.toggle('selected');
+      card.classList.remove('correct');
+      card.classList.remove('wrong');
+
+      var feedback = document.getElementById('pdFeedback2');
+      if (feedback) {
+        feedback.classList.remove('show');
+      }
+    }
+
+    function pdCheckElements() {
+      var cards = document.querySelectorAll('.panel[data-slide="2"] .select-card');
+      var allGood = true;
+      var selectedCount = 0;
+
+      for (var i = 0; i < cards.length; i++) {
+        var isCorrect = cards[i].getAttribute('data-correct') === 'true';
+        var isSelected = cards[i].classList.contains('selected');
+
+        cards[i].classList.remove('correct');
+        cards[i].classList.remove('wrong');
+
+        if (isSelected) selectedCount++;
+        if (isCorrect && isSelected) cards[i].classList.add('correct');
+        if (!isCorrect && isSelected) cards[i].classList.add('wrong');
+
+        if ((isCorrect && !isSelected) || (!isCorrect && isSelected)) {
+          allGood = false;
+        }
+      }
+
+      if (selectedCount === 0) {
+        pdOpenModal(
+          'لم يتم اختيار أي بطاقة',
+          'اختر العناصر التي ترى أنها تساعد الأداة على فهم المهمة التعليمية، ثم تحقق من الاختيار.',
+          'error',
+          0
+        );
+        return;
+      }
+
+      if (allGood) {
+        pdShowFeedback(
+          'pdFeedback2',
+          'اختيار مناسب. ركّزت على عناصر تصف المهمة التعليمية وتساعد في تحسين جودة المخرج.',
+          false
+        );
+
+        pdMaxUnlocked = Math.max(pdMaxUnlocked, 3);
+
+        pdOpenModal(
+          'اختيار صحيح',
+          'أحسنت. انتقل الآن إلى بناء أمر نصي من أجزاء متعددة.',
+          'success',
+          3
+        );
+      } else {
+        pdShowFeedback(
+          'pdFeedback2',
+          'راجع اختياراتك. بعض العناصر لا تضيف معنى تعليميًا كافيًا للمهمة.',
+          true
+        );
+
+        pdOpenModal(
+          'اختيار يحتاج إلى مراجعة',
+          'فكّر في العناصر التي توضّح المهمة والاحتياج والمخرج، لا العناصر الشكلية فقط.',
+          'error',
+          0
+        );
+      }
+    }
+
+    document.addEventListener('dragstart', function (e) {
+      var card = e.target.closest('.drag-card');
+      if (!card) return;
+
+      pdDragged = card;
+      e.dataTransfer.effectAllowed = 'move';
+    });
+
+    document.addEventListener('dragover', function (e) {
+      var zone = e.target.closest('.drop-zone, .order-zone');
+      if (!zone) return;
+
+      e.preventDefault();
+    });
+
+    document.addEventListener('drop', function (e) {
+      var zone = e.target.closest('.drop-zone, .order-zone');
+      if (!zone || !pdDragged) return;
+
+      e.preventDefault();
+      zone.appendChild(pdDragged);
+      pdDragged.classList.remove('selected');
+      pdDragged = null;
+    });
+
+    document.addEventListener('click', function (e) {
+      var dragCard = e.target.closest('.drag-card');
+      var zone = e.target.closest('.drop-zone');
+
+      if (dragCard) {
+        var mode = dragCard.getAttribute('data-mode');
+
+        if (mode === 'order') {
+          var panel = dragCard.closest('.panel');
+          var orderZone = panel.querySelector('.order-zone');
+          var pool = panel.querySelector('.pool');
+
+          if (dragCard.parentElement.classList.contains('order-zone')) {
+            pool.appendChild(dragCard);
+          } else {
+            orderZone.appendChild(dragCard);
+          }
+
+          return;
+        }
+
+        if (mode === 'classify' || mode === 'match') {
+          var selected = document.querySelector('.drag-card.selected');
+
+          if (selected && selected !== dragCard) {
+            selected.classList.remove('selected');
+          }
+
+          dragCard.classList.toggle('selected');
+          pdSelectedDrag = dragCard.classList.contains('selected') ? dragCard : null;
+          return;
+        }
+      }
+
+      if (zone && pdSelectedDrag) {
+        zone.appendChild(pdSelectedDrag);
+        pdSelectedDrag.classList.remove('selected');
+        pdSelectedDrag = null;
+      }
+    });
+
+    function pdGetOrder(zoneId) {
+      var zone = document.getElementById(zoneId);
+      var cards = zone.querySelectorAll('.drag-card');
+      var keys = [];
+
+      for (var i = 0; i < cards.length; i++) {
+        keys.push(cards[i].getAttribute('data-key'));
+      }
+
+      return keys;
+    }
+
+    function pdCheckOrder(type) {
+      var zoneId = type === 'support' ? 'supportOrder' : 'improveOrder';
+      var resultId = type === 'support' ? 'pdSupportResult' : 'pdImproveResult';
+      var feedbackId = type === 'support' ? 'pdFeedback3' : 'pdFeedback6';
+      var nextSlide = type === 'support' ? 4 : 7;
+      var keys = pdGetOrder(zoneId);
+      var expected = pdExpected[type];
+      var correct = keys.length === expected.length;
+
+      if (correct) {
+        for (var i = 0; i < expected.length; i++) {
+          if (keys[i] !== expected[i]) {
+            correct = false;
+          }
+        }
+      }
+
+      if (keys.length === 0) {
+        pdOpenModal(
+          'صندوق البناء فارغ',
+          'انقل أجزاء الأمر إلى صندوق البناء أولًا، ثم تحقق من الترتيب.',
+          'error',
+          0
+        );
+        return;
+      }
+
+      if (keys.length < expected.length) {
+        pdOpenModal(
+          'البناء غير مكتمل',
+          'ما زالت هناك أجزاء لم تُنقل إلى صندوق البناء. أكمل نقل جميع الأجزاء ثم تحقق مرة أخرى.',
+          'error',
+          0
+        );
+        return;
+      }
+
+      if (correct) {
+        document.getElementById(resultId).style.display = 'block';
+
+        if (type === 'support') {
+          pdShowFeedback(
+            feedbackId,
+            'بناء مناسب. بدأ الأمر بالسياق، ثم انتقل إلى الاحتياج وطريقة المعالجة، وانتهى بتفاصيل المخرج.',
+            false
+          );
+
+          pdMaxUnlocked = Math.max(pdMaxUnlocked, 4);
+
+          pdOpenModal(
+            'بناء صحيح',
+            'أحسنت. بنيت أمرًا نصيًا واضحًا دون الاكتفاء بعبارة عامة.',
+            'success',
+            nextSlide
+          );
+        } else {
+          pdShowFeedback(
+            feedbackId,
+            'تحسين مناسب. أصبح الأمر أوضح لأنه يحدد السياق والاحتياج وعناصر الناتج المطلوب.',
+            false
+          );
+
+          pdMaxUnlocked = Math.max(pdMaxUnlocked, 7);
+
+          pdOpenModal(
+            'تحسين صحيح',
+            'أحسنت. أصبح الأمر النصي أكثر قابلية للاستخدام والمراجعة.',
+            'success',
+            nextSlide
+          );
+        }
+      } else {
+        document.getElementById(resultId).style.display = 'none';
+
+        if (type === 'support') {
+          pdShowFeedback(
+            feedbackId,
+            'راجع البناء. حاول أن تبدأ بالسياق العام ثم تنتقل تدريجيًا إلى التفاصيل المطلوبة في المخرج.',
+            true
+          );
+
+          pdOpenModal(
+            'البناء يحتاج إلى مراجعة',
+            'فكّر في تسلسل الأمر: من سيؤدي الدور؟ لمن يوجّه؟ كيف يعالج المفهوم؟ ماذا ينتج؟',
+            'error',
+            0
+          );
+        } else {
+          pdShowFeedback(
+            feedbackId,
+            'راجع التحسين. حاول أن تبدأ بتحديد السياق والمهمة، ثم أضف الاحتياج، ثم عناصر المخرج.',
+            true
+          );
+
+          pdOpenModal(
+            'التحسين يحتاج إلى مراجعة',
+            'رتّب البطاقات من العبارة العامة إلى تفاصيل المنتج التعليمي المطلوب.',
+            'error',
+            0
+          );
+        }
+      }
+    }
+
+    function pdResetOrder(poolId, zoneId) {
+      var pool = document.getElementById(poolId);
+      var zone = document.getElementById(zoneId);
+      var cards = zone.querySelectorAll('.drag-card');
+
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].classList.remove('placed-good');
+        pool.appendChild(cards[i]);
+      }
+
+      if (zoneId === 'supportOrder') {
+        document.getElementById('pdSupportResult').style.display = 'none';
+      }
+
+      if (zoneId === 'improveOrder') {
+        document.getElementById('pdImproveResult').style.display = 'none';
+      }
+    }
+
+    function pdCheckClassify() {
+      var zones = document.querySelectorAll('.zones-3[data-activity="classify"] .drop-zone');
+      var allCorrect = true;
+      var count = 0;
+
+      for (var i = 0; i < zones.length; i++) {
+        zones[i].classList.remove('good', 'bad');
+
+        var cards = zones[i].querySelectorAll('.drag-card');
+        count += cards.length;
+
+        for (var j = 0; j < cards.length; j++) {
+          if (cards[j].getAttribute('data-answer') === zones[i].getAttribute('data-zone')) {
+            zones[i].classList.add('good');
+            cards[j].classList.add('placed-good');
+          } else {
+            zones[i].classList.add('bad');
+            allCorrect = false;
+          }
+        }
+      }
+
+      if (count < 3) allCorrect = false;
+
+      if (count === 0) {
+        pdOpenModal(
+          'لم يتم التصنيف بعد',
+          'انقل الأوامر النصية إلى المناطق المناسبة، ثم تحقق من التصنيف.',
+          'error',
+          0
+        );
+        return;
+      }
+
+      if (count < 3) {
+        pdOpenModal(
+          'التصنيف غير مكتمل',
+          'يجب تصنيف الأوامر النصية الثلاثة قبل التحقق.',
+          'error',
+          0
+        );
+        return;
+      }
+
+      if (allCorrect) {
+        pdShowFeedback(
+          'pdFeedback4',
+          'تصنيف صحيح. لاحظت الفرق بين صياغة تبني الفهم، وصياغة تنظّم التدريب، وصياغة توسّع التفكير.',
+          false
+        );
+
+        pdMaxUnlocked = Math.max(pdMaxUnlocked, 5);
+
+        pdOpenModal(
+          'تصنيف صحيح',
+          'أحسنت. انتقل الآن إلى ربط نوع الدعم بالمستوى المناسب.',
+          'success',
+          5
+        );
+      } else {
+        pdShowFeedback(
+          'pdFeedback4',
+          'راجع التصنيف. اقرأ المطلوب في كل أمر، ثم اسأل: هل يبني الفهم، أم ينظم التدريب، أم يوسع التفكير؟',
+          true
+        );
+
+        pdOpenModal(
+          'تصنيف يحتاج إلى مراجعة',
+          'لا تعتمد على شكل الجملة فقط؛ ركز على نوع المهمة المطلوبة داخل الأمر.',
+          'error',
+          0
+        );
+      }
+    }
+
+    function pdCheckMatch() {
+      var zones = document.querySelectorAll('.zones-3[data-activity="match"] .drop-zone');
+      var allCorrect = true;
+      var count = 0;
+
+      for (var i = 0; i < zones.length; i++) {
+        zones[i].classList.remove('good', 'bad');
+
+        var cards = zones[i].querySelectorAll('.drag-card');
+        count += cards.length;
+
+        for (var j = 0; j < cards.length; j++) {
+          if (cards[j].getAttribute('data-answer') === zones[i].getAttribute('data-zone')) {
+            zones[i].classList.add('good');
+            cards[j].classList.add('placed-good');
+          } else {
+            zones[i].classList.add('bad');
+            allCorrect = false;
+          }
+        }
+      }
+
+      if (count < 3) allCorrect = false;
+
+      if (count === 0) {
+        pdOpenModal(
+          'لم يتم الربط بعد',
+          'ضع بطاقات الدعم داخل المستويات المناسبة، ثم تحقق من الربط.',
+          'error',
+          0
+        );
+        return;
+      }
+
+      if (count < 3) {
+        pdOpenModal(
+          'الربط غير مكتمل',
+          'يجب ربط بطاقات الدعم الثلاثة بالمستويات المناسبة قبل الانتقال.',
+          'error',
+          0
+        );
+        return;
+      }
+
+      if (allCorrect) {
+        pdShowFeedback(
+          'pdFeedback5',
+          'ربط صحيح. نوع الدعم داخل الأمر النصي يتغير بحسب احتياج الطلبة وطبيعة المهمة.',
+          false
+        );
+
+        pdMaxUnlocked = Math.max(pdMaxUnlocked, 6);
+
+        pdOpenModal(
+          'ربط صحيح',
+          'أحسنت. انتقل الآن إلى تحسين أمر نصي عام.',
+          'success',
+          6
+        );
+      } else {
+        pdShowFeedback(
+          'pdFeedback5',
+          'راجع الربط. فكّر في وظيفة كل بطاقة: هل تساعد على الفهم، أم تنظّم الممارسة، أم توسّع التفكير؟',
+          true
+        );
+
+        pdOpenModal(
+          'الربط يحتاج إلى مراجعة',
+          'اقرأ البطاقة من حيث وظيفة الدعم، ثم اختر المستوى المناسب لها.',
+          'error',
+          0
+        );
+      }
+    }
+
+    function pdResetClassify() {
+      var pool = document.getElementById('classifyPool');
+      var cards = document.querySelectorAll('.zones-3[data-activity="classify"] .drag-card');
+
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].classList.remove('placed-good');
+        pool.appendChild(cards[i]);
+      }
+
+      var zones = document.querySelectorAll('.zones-3[data-activity="classify"] .drop-zone');
+      for (var j = 0; j < zones.length; j++) {
+        zones[j].classList.remove('good', 'bad');
+      }
+    }
+
+    function pdResetMatch() {
+      var pool = document.getElementById('matchPool');
+      var cards = document.querySelectorAll('.zones-3[data-activity="match"] .drag-card');
+
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].classList.remove('placed-good');
+        pool.appendChild(cards[i]);
+      }
+
+      var zones = document.querySelectorAll('.zones-3[data-activity="match"] .drop-zone');
+      for (var j = 0; j < zones.length; j++) {
+        zones[j].classList.remove('good', 'bad');
+      }
+    }
+
+    function pdFinish() {
+      pdShowFeedback(
+        'pdFinishMsg',
+        'تم إنهاء النشاط. يمكنك الآن الانتقال إلى المحور التالي من خلال أزرار المنصة.',
+        false
+      );
+
+      pdOpenModal(
+        'تم إنهاء النشاط',
+        'أحسنت. أكملت نشاط كتابة الأوامر النصية لدعم التعلم المتمايز.',
+        'success',
+        0
+      );
+    }
+  </script>
+</body>
+</html>
